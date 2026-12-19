@@ -20,7 +20,7 @@ export const station = {
    * which works only while the widget is on there. Set PUBLIC_ROTAVOX_SLUG to "" to stop sending.
    */
   rotavox: {
-    api: import.meta.env.PUBLIC_ROTAVOX_API || 'https://app.rotavox.com',
+    api: import.meta.env.PUBLIC_ROTAVOX_API || 'https://rotavox.app',
     slug: import.meta.env.PUBLIC_ROTAVOX_SLUG ?? 'clubfm-the-bolt',
     /**
      * The Rotavox widget script, for the home page's song on air, SongRank, Just played and

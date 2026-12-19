@@ -55,14 +55,14 @@ describe('the shows from now', () => {
 });
 
 describe('asking Rotavox', () => {
-  const config = { api: 'https://app.rotavox.com/', slug: 'the bolt' };
+  const config = { api: 'https://rotavox.app/', slug: 'the bolt' };
   const answer = (body: unknown, status = 200) =>
     vi.fn<typeof fetch>().mockImplementation(async () => new Response(JSON.stringify(body), { status }));
 
   it('asks for the station by its public address', async () => {
     const f = answer(schedule);
     expect(await loadShows(config, f)).toEqual(schedule);
-    expect(f.mock.calls[0][0]).toBe('https://app.rotavox.com/api/public/v1/stations/the%20bolt/schedule?days=2');
+    expect(f.mock.calls[0][0]).toBe('https://rotavox.app/api/public/v1/stations/the%20bolt/schedule?days=2');
   });
 
   it('tells "not sharing" from "no answer"', async () => {

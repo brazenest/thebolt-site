@@ -28,14 +28,14 @@ describe('matching a song to Rotavox', () => {
 });
 
 describe('sending a rating', () => {
-  const config = { api: 'https://app.rotavox.com/', slug: 'the bolt' };
+  const config = { api: 'https://rotavox.app/', slug: 'the bolt' };
   const ok = (body: unknown) => new Response(JSON.stringify(body), { status: 200 });
 
   it('asks what is on air, then posts the rating with that song’s token', async () => {
     const fetchImpl = vi.fn().mockResolvedValueOnce(ok(now)).mockResolvedValueOnce(ok({ ok: true }));
     expect(await sendToRotavox(config, { artist: 'Foo Fighters', title: 'Everlong' }, 4, fetchImpl)).toBe('sent');
-    expect(fetchImpl.mock.calls[0][0]).toBe('https://app.rotavox.com/api/public/v1/stations/the%20bolt/now');
-    expect(fetchImpl.mock.calls[1][0]).toBe('https://app.rotavox.com/api/public/v1/stations/the%20bolt/rank');
+    expect(fetchImpl.mock.calls[0][0]).toBe('https://rotavox.app/api/public/v1/stations/the%20bolt/now');
+    expect(fetchImpl.mock.calls[1][0]).toBe('https://rotavox.app/api/public/v1/stations/the%20bolt/rank');
     expect(JSON.parse(fetchImpl.mock.calls[1][1].body)).toEqual({ token: 'tok-now', value: 4 });
   });
 
