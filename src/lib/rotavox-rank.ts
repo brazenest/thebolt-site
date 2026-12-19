@@ -24,7 +24,7 @@ export interface RotavoxNow {
 }
 
 export interface RotavoxConfig {
-  /** Rotavox's address, e.g. https://app.rotavox.com. */
+  /** Rotavox's address, e.g. https://rotavox.app. */
   api: string;
   /** The station's public address in Rotavox (Listeners › Widget). Empty = not sending. */
   slug: string;
