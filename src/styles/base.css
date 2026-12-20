@@ -184,26 +184,7 @@ a {
   }
 }
 
-/* ── SongRank squares (lists) ─────────────────────────────────────────── */
-.sq {
-  display: inline-flex;
-  gap: 3px;
-  flex: 0 0 auto;
-}
-.sq i {
-  display: block;
-  width: 8px;
-  height: 8px;
-  background: var(--bolt-rule);
-}
-.sq i.on {
-  background: var(--bolt-fg);
-}
-.sq[data-r='5'] i.on {
-  background: var(--bolt-red);
-}
-
-/* ── track rows (home Just Played + /log) ─────────────────────────────── */
+/* ── track rows (/log + /chart) ─────────────────────────────── */
 .rows {
   list-style: none;
   margin: 0;

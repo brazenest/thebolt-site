@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { anonymizeOldRanks, insertRank, RANK_ANONYMIZE_DAYS } from './ranks-db';
+import { anonymizeOldRanks, RANK_ANONYMIZE_DAYS } from './ranks-db';
 import type { D1Like, D1PreparedLike } from './env';
 
 // node:sqlite (Node 22.5+) has no type declarations in this repo's @types/node: load it untyped.
@@ -46,14 +46,15 @@ function sqliteD1(): { d1: D1Like; sql: SqliteDb } {
   return { d1, sql };
 }
 
-describe('SongRank ledger anonymizing', () => {
+describe('old SongRank ratings: anonymizing', () => {
   it('keeps every rating, and after 90 days nothing ties one to the listener', async () => {
     const { d1, sql } = sqliteD1();
     const DAY = 86_400;
     expect(RANK_ANONYMIZE_DAYS).toBe(90);
-    await insertRank(d1, { trackKey: 'a', value: 5, ipHash: 'ann', at: 0 });
-    await insertRank(d1, { trackKey: 'b', value: 2, ipHash: 'ann', at: 2 * DAY });
-    await insertRank(d1, { trackKey: 'a', value: 4, ipHash: 'bob', at: 10 * DAY });
+    const add = sql.prepare('INSERT INTO ranks (track_key, value, ip_hash, created_at) VALUES (?1, ?2, ?3, ?4)');
+    add.run('a', 5, 'ann', 0);
+    add.run('b', 2, 'ann', 2 * DAY);
+    add.run('a', 4, 'bob', 10 * DAY);
 
     expect(await anonymizeOldRanks(d1, 90 * DAY)).toBe(0); // exactly 90 days: still tied
     expect(await anonymizeOldRanks(d1, 92 * DAY + 1)).toBe(2);

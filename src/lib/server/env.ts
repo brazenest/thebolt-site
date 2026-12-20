@@ -40,12 +40,10 @@ export interface Env {
   /** Now-playing source (see src/pages/api/nowplaying.ts). */
   AZURACAST_BASE_URL?: string;
   AZURACAST_BOLT_SHORTCODE?: string;
-  /** HMAC key for IP hashes (rate limiter + ranks ledger). See lib/server/hash.ts. */
+  /** HMAC key for IP hashes (rate limiter). See lib/server/hash.ts. */
   IP_HASH_SECRET?: string;
-  /** HMAC secret for the SongRank nonce — signed in the proxy, verified in /api/rank. */
-  RANK_SECRET?: string;
 
-  /** Resend transactional email (song requests + hourly SongRank digest). */
+  /** Resend transactional email (contact form). */
   RESEND_API_KEY?: string;
   /** Verified sender, e.g. "The BOLT <no-reply@thebolt.stream>". */
   EMAIL_FROM?: string;
@@ -60,7 +58,7 @@ export interface Env {
   /** Username for that first login (default "admin"). */
   ADMIN_USERNAME?: string;
 
-  /** D1 database — the plays log, SongRank ledger, admin login and published charts. */
+  /** D1 database — the plays log, old SongRank ratings, admin login and published charts. */
   DB?: D1Like;
   /** R2 bucket caching album art (/api/art). Unbound → art is fetched each time. */
   ART_CACHE?: R2Like;

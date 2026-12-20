@@ -10,7 +10,6 @@
  *   - Today / Yesterday split the loaded rows by local date (hidden when only one day is present)
  *   - search filters the loaded rows by title or artist
  *   - "Load earlier" reveals the rest of the loaded rows a step at a time
- *   - the squares fill with the listener's own ratings
  * The now-playing strip is painted from THE BOLT's feed by scripts/onair.ts.
  */
 import Base from '../layouts/Base.astro';
@@ -94,7 +93,6 @@ const fmtUtc = (unix: number): string =>
             <div class="log__cols t-mono" aria-hidden="true">
               <span>Time</span>
               <span>Track</span>
-              <span>SongRank</span>
             </div>
             <ol class="rows log__rows" data-log aria-label="Tracks played, newest first">
               {plays.map((p, i) => (
@@ -111,7 +109,6 @@ const fmtUtc = (unix: number): string =>
                     <span class="row__title">{p.title}</span>
                     <span class="row__artist">{p.artist}</span>
                   </span>
-                  <span data-sq data-artist={p.artist} data-title={p.title} />
                 </li>
               ))}
             </ol>

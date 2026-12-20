@@ -101,7 +101,7 @@
 
 .log__cols {
   display: grid;
-  grid-template-columns: 72px minmax(0, 1fr) auto;
+  grid-template-columns: 72px minmax(0, 1fr);
   gap: 12px;
   padding-bottom: 8px;
   border-bottom: 2px solid var(--bolt-fg);
@@ -115,7 +115,7 @@
   margin-top: -18px; /* sit flush under the column rule */
 }
 .log__rows .row {
-  grid-template-columns: 72px minmax(0, 1fr) auto;
+  grid-template-columns: 72px minmax(0, 1fr);
   gap: 12px;
   border-bottom-width: 1px;
 }

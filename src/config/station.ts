@@ -15,9 +15,9 @@ export const station = {
   /** Now-playing proxy (src/pages/api/nowplaying.ts) and its poll cadence. */
   nowPlaying: { api: '/api/nowplaying', pollMs: 15_000 },
   /**
-   * Rotavox, where the station's SongRank community vote lives. Each rating is sent there too
-   * (src/lib/rotavox-rank.ts). The slug is the station's public address on Listeners › Widget,
-   * which works only while the widget is on there. Set PUBLIC_ROTAVOX_SLUG to "" to stop sending.
+   * Rotavox, where the widgets' song data, SongRank ratings, requests and schedule live. The
+   * slug is the station's public address on Listeners › Widget, which works only while the
+   * widget is on there.
    */
   rotavox: {
     api: import.meta.env.PUBLIC_ROTAVOX_API || 'https://rotavox.app',
@@ -103,8 +103,7 @@ export const station = {
     data: "'JetBrains Mono'",
   },
 
-  /** Station ops timezone (Pacific) — used only in operator-facing artifacts (the SongRank
-   *  digest email). Everything a VISITOR sees — clock, shows, play times — renders
+  /** Station ops timezone (Pacific). Everything a VISITOR sees — clock, shows, play times — renders
    *  in the visitor's own local timezone, client-side. */
   timezone: 'America/Los_Angeles',
 
@@ -115,7 +114,7 @@ export const station = {
     spindex: import.meta.env.SPINDEX_ENABLED === 'true',
   },
 
-  /** Where song requests + inquiries are delivered. */
+  /** Where inquiries are delivered. */
   email: {
     to: import.meta.env.REQUEST_TO ?? 'music@thebolt.stream',
     from: import.meta.env.REQUEST_FROM ?? 'The BOLT <no-reply@thebolt.stream>',

@@ -70,7 +70,7 @@ export function normalizeBoltAzuracast(payload: AzuracastPayload): BoltSnapshot 
     })
     .filter((t) => !isNonMusic(t.artist, t.title));
 
-  const snapshot: BoltSnapshot = { nowPlaying, recent, live: true, nonce: null };
+  const snapshot: BoltSnapshot = { nowPlaying, recent, live: true };
   if (typeof payload.listeners?.current === 'number') snapshot.listeners = payload.listeners.current;
   return snapshot;
 }

@@ -3,15 +3,14 @@
  *
  * Fetches the live track from AzuraCast, normalises it, and records the airing in `plays`. It
  * is LIVE-ONLY on purpose: with no backend configured (or an unreachable one) it captures
- * nothing rather than logging the UI mock — the play log is the real broadcast record. Track
- * identity uses the same trackKeyOf as the SongRank nonce, so plays and ranks share a key.
+ * nothing rather than logging the UI mock — the play log is the real broadcast record.
  *
  * Dedup is at the database (INSERT OR IGNORE on the unique airing index), so running every
  * minute over a multi-minute track writes one row. Never throws out of here.
  */
 import type { Env } from './env';
 import { normalizeBoltAzuracast, type AzuracastPayload } from '../nowplaying/azuracast';
-import { trackKeyOf } from '../nowplaying/nonce';
+import { trackKeyOf } from '../nowplaying/track-key';
 import { insertPlay } from './plays-db';
 import { isNonMusic } from '../nowplaying/nonmusic';
 import { sha256Hex } from './hash';
