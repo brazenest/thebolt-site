@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { captureNowPlaying } from './capture';
-import { trackKeyOf } from '../nowplaying/nonce';
+import { trackKeyOf } from '../nowplaying/track-key';
 
 /** Minimal fake D1 that records the bound values of any INSERT. */
 function fakeDb() {
@@ -43,7 +43,7 @@ describe('now-playing capture → plays', () => {
     listeners: { current: 1 },
   };
 
-  it('records the on-air track with the rank-shared track_key and reported played_at', async () => {
+  it('records the on-air track with the track_key and reported played_at', async () => {
     vi.stubGlobal(
       'fetch',
       vi.fn(async () => new Response(JSON.stringify(payload), { status: 200 }))

@@ -3,15 +3,12 @@
  * (which already carries every loaded row; the server caps how many that is).
  *
  *   1. Times   — rewritten into the VISITOR'S local timezone.
- *   2. Squares — the LISTENER'S OWN ratings (localStorage, same key as the home page).
- *   3. Filter  — Today / Yesterday split the loaded rows by local date ("Yesterday" also holds
+ *   2. Filter  — Today / Yesterday split the loaded rows by local date ("Yesterday" also holds
  *                anything older); the toggle only appears when both days are present.
  *                Search matches title or artist within the selected day.
- *   4. Paging  — "Load earlier" reveals STEP more matching rows; retires when all are shown.
+ *   3. Paging  — "Load earlier" reveals STEP more matching rows; retires when all are shown.
  *                A search shows every match at once.
  */
-import { getOwnRating, squares } from './own-rank';
-
 const STEP = 6;
 
 type Day = 'today' | 'yesterday';
@@ -42,10 +39,6 @@ function finishRows(): void {
         hour: 'numeric',
         minute: '2-digit',
       });
-    }
-    const slot = li.querySelector<HTMLElement>('[data-sq]');
-    if (slot) {
-      slot.replaceWith(squares(getOwnRating(slot.dataset.artist ?? '', slot.dataset.title ?? '')));
     }
   });
 }

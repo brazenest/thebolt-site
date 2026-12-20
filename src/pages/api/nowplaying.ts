@@ -17,7 +17,6 @@ import type { APIRoute } from 'astro';
 import { normalizeBoltAzuracast, type AzuracastPayload } from '../../lib/nowplaying/azuracast';
 import { mockBoltSnapshot } from '../../lib/nowplaying/mock';
 import { parseBoltSnapshot } from '../../lib/nowplaying/schema';
-import { signNonce } from '../../lib/nowplaying/nonce';
 import type { BoltSnapshot } from '../../lib/nowplaying/types';
 import { artOrigin, proxiedArt } from '../../lib/server/art';
 
@@ -26,7 +25,6 @@ export const prerender = false;
 interface RuntimeEnv {
   AZURACAST_BASE_URL?: string;
   AZURACAST_BOLT_SHORTCODE?: string;
-  RANK_SECRET?: string;
 }
 
 function getEnv(locals: App.Locals): RuntimeEnv {
@@ -50,7 +48,7 @@ async function upstream(env: RuntimeEnv, nowMs: number): Promise<BoltSnapshot> {
   if (!base) return mockBoltSnapshot(nowMs);
 
   const shortcode = env.AZURACAST_BOLT_SHORTCODE || 'bolt';
-  const degraded: BoltSnapshot = { nowPlaying: null, recent: [], live: false, nonce: null };
+  const degraded: BoltSnapshot = { nowPlaying: null, recent: [], live: false };
   try {
     const res = await fetch(`${base}/api/nowplaying/${shortcode}`, {
       headers: { accept: 'application/json' },
@@ -69,20 +67,12 @@ async function upstream(env: RuntimeEnv, nowMs: number): Promise<BoltSnapshot> {
 
 export const GET: APIRoute = async ({ locals }) => {
   const env = getEnv(locals);
-  const nowMs = Date.now();
-  const snapshot = await upstream(env, nowMs);
+  const snapshot = await upstream(env, Date.now());
 
   // Album art goes through /api/art (R2-cached) instead of hitting AzuraCast per listener.
   const origin = artOrigin(env);
   if (snapshot.nowPlaying) snapshot.nowPlaying.art = proxiedArt(snapshot.nowPlaying.art, origin);
   for (const t of snapshot.recent) t.artworkUrl = proxiedArt(t.artworkUrl, origin);
-
-  // Sign a rank nonce for the current track. Secret required in prod; a fixed dev secret keeps
-  // local SongRank working under `astro dev`.
-  const secret = env.RANK_SECRET || (import.meta.env.DEV ? 'dev-insecure-secret' : '');
-  if (snapshot.nowPlaying && secret) {
-    snapshot.nonce = await signNonce(snapshot.nowPlaying, secret, Math.floor(nowMs / 1000));
-  }
 
   // The whitelist gate: rebuild from known fields only. Even the mock and normaliser can't
   // leak a rotation-shaped key past here. Degraded snapshots cache very briefly.

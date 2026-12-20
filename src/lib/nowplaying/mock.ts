@@ -43,6 +43,5 @@ export function mockBoltSnapshot(now: number): BoltSnapshot {
     recent,
     live: false,
     listeners: 1240,
-    nonce: null,
   };
 }

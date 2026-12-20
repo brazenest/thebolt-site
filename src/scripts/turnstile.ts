@@ -1,5 +1,5 @@
 /**
- * Fetches a fresh, invisible Turnstile token before a listener submits the request form. Uses
+ * Fetches a fresh, invisible Turnstile token before a listener submits the contact form. Uses
  * "invisible" execution mode so there's no widget UI in the common case. Ported from The BOLT's
  * turnstile-client.
  *

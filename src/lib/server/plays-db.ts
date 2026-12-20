@@ -2,9 +2,8 @@
  * THE BOLT — plays log (D1).
  *
  * `plays` is the airing history: one row per distinct airing, deduped by (track_key, played_at)
- * via INSERT OR IGNORE (see migration 0002). track_key is computed with the SAME trackKeyOf as
- * the SongRank nonce, so a play and its ratings share a key — that's what lets the hourly digest
- * name tracks and, later, aggregate a room rating against a real airing.
+ * via INSERT OR IGNORE (see migration 0002). track_key is
+ * trackKeyOf (lib/nowplaying/track-key.ts); the old ratings in `ranks` use the same key.
  */
 import type { D1Like } from './env';
 import { PLAYS_MUSIC_ONLY } from '../nowplaying/nonmusic';

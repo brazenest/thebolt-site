@@ -1,7 +1,6 @@
 /**
  * PII-free hashing (Web Crypto — runs in Workers and Node 20+). We never store a raw IP: the
- * rate limiter and the ranks ledger key off a keyed hash of it, so the ledger can't be used to
- * reconstruct who rated what.
+ * rate limiter keys off a keyed hash of it.
  *
  * The IP hash is an HMAC keyed by the IP_HASH_SECRET secret. A plain salted SHA-256 isn't
  * enough: the salt sits in the source, and the whole IPv4 space is small enough to hash in

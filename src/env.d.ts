@@ -21,8 +21,8 @@ interface ImportMetaEnv {
   /** Plus mount: the same broadcast at a higher bitrate. Unset = no Plus option. */
   readonly PUBLIC_STREAM_PLUS_URL?: string;
   readonly PUBLIC_STREAM_FALLBACK_URL?: string;
-  /** Rotavox, for SongRank: its address (default https://rotavox.app) and the station's
-   *  public address there (Listeners › Widget). No slug = ratings aren't sent to Rotavox. */
+  /** Rotavox, for the widgets and the schedule: its address (default https://rotavox.app) and
+   *  the station's public address there (Listeners › Widget). */
   readonly PUBLIC_ROTAVOX_API?: string;
   readonly PUBLIC_ROTAVOX_SLUG?: string;
   /** The Rotavox widget script (default /rotavox/widget/v1.js, served there by the Rotavox Site). */
