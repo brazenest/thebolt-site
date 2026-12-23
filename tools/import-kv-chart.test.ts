@@ -1,5 +1,4 @@
 import { describe, it, expect } from 'vitest';
-// @ts-expect-error — plain .mjs tool, no type declarations
 import { toRow, toSql } from './import-kv-chart.mjs';
 
 const next = (publishedAt: string, label: string) => ({

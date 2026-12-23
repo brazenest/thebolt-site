@@ -96,3 +96,5 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e)
 document.addEventListener('astro:after-swap', () => {
   root.setAttribute('data-theme', resolvedTheme());
 });
+
+export {};
