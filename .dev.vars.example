@@ -4,6 +4,8 @@
 # contact form stays testable offline.
 
 # Now-playing source. Empty AZURACAST_BASE_URL → the proxy serves a mock rotation.
+# Production: https://listen.rotavox.com (the AzuraCast server, renamed from stream.clubfm.stream on
+# 2026-12-20; the old name still works). Album art is fetched only from this host.
 AZURACAST_BASE_URL=
 AZURACAST_BOLT_SHORTCODE=bolt
 
@@ -17,5 +19,6 @@ TURNSTILE_SECRET_KEY=
 
 # NOTE: public, client-exposed build vars go in `.env`, not here:
 #   PUBLIC_TURNSTILE_SITE_KEY=
-#   PUBLIC_STREAM_URL=
+#   PUBLIC_STREAM_URL=https://listen.rotavox.com/listen/thebolt/stream             (production)
+#   PUBLIC_STREAM_PLUS_URL=https://listen.rotavox.com/listen/thebolt/stream-plus   (production)
 #   PUBLIC_STREAM_FALLBACK_URL=
