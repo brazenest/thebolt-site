@@ -1,0 +1,5 @@
+# The BOLT's Rotavox page was at /rotavox until 2026-12-23. The home page has what it had.
+# The script line keeps the widgets working on a copy of a page saved before then.
+/rotavox/widget/* https://sites.rotavox.com/widget/:splat 302
+/rotavox / 301
+/rotavox/* / 301
