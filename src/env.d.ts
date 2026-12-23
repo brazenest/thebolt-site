@@ -25,7 +25,7 @@ interface ImportMetaEnv {
    *  the station's public address there (Listeners › Widget). */
   readonly PUBLIC_ROTAVOX_API?: string;
   readonly PUBLIC_ROTAVOX_SLUG?: string;
-  /** The Rotavox widget script (default /rotavox/widget/v1.js, served there by the Rotavox Site). */
+  /** The Rotavox widget script (default https://sites.rotavox.com/widget/v1.js). */
   readonly PUBLIC_ROTAVOX_WIDGET?: string;
   /** Build-time feature flag ("true" to enable). See station.features. */
   readonly SPINDEX_ENABLED?: string;

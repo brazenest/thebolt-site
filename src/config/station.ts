@@ -24,11 +24,10 @@ export const station = {
     slug: import.meta.env.PUBLIC_ROTAVOX_SLUG ?? 'clubfm-the-bolt',
     /**
      * The Rotavox widget script, for the home page's song on air, SongRank, Just played and
-     * Request, and for /schedule. In production thebolt.stream/rotavox/* is the Rotavox Site's Worker (site ADR-0001,
-     * option A), so it's same-origin. `astro dev` has no /rotavox: set PUBLIC_ROTAVOX_WIDGET to
-     * https://thebolt.stream/rotavox/widget/v1.js there.
+     * Request, and for /schedule, from the Rotavox Site. (Until 2026-12-23 it came from
+     * thebolt.stream/rotavox, which public/_redirects now sends on.)
      */
-    widget: import.meta.env.PUBLIC_ROTAVOX_WIDGET || '/rotavox/widget/v1.js',
+    widget: import.meta.env.PUBLIC_ROTAVOX_WIDGET || 'https://sites.rotavox.com/widget/v1.js',
   },
   /** Display wordmark casing. */
   wordmark: 'The BOLT',
