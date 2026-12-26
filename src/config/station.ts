@@ -88,8 +88,10 @@ export const station = {
         detail: '192k AAC',
         stream: import.meta.env.PUBLIC_STREAM_PLUS_URL ?? '',
         access: 'open',
+        // How far Plus runs behind the station (scripts/heard.ts). Free's is set in Rotavox.
+        delaySeconds: 8,
       },
-    ] as StreamFeed[],
+    ] as (StreamFeed & { delaySeconds?: number })[],
     defaultFeed: 'free',
   },
 
